@@ -70,7 +70,7 @@
   var f = document.createElement('iframe');
   f.id = 'app'; f.title = A.titulo;
   f.allow = 'clipboard-write';
-  f.src = 'https://script.google.com/macros/s/' + A.id + '/exec' + (A.ag ? '?agenda' : '');
+  f.src = 'https://script.google.com/macros/s/' + A.id + '/exec' + (A.ag ? '?agenda' : '?reserva');
   document.body.insertBefore(f, document.body.firstChild);
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
