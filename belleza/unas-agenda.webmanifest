@@ -1,0 +1,26 @@
+{
+ "name": "Agenda · Uñas y pestañas",
+ "short_name": "Agenda",
+ "display": "standalone",
+ "background_color": "#be185d",
+ "theme_color": "#be185d",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "unas-agenda-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "unas-agenda-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "unas-agenda-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
