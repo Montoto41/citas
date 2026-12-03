@@ -173,20 +173,22 @@
   }
   g.Lector = { sitio, mrzG, mrz, delante, detras, Votos, junta, fold, control, letraOk };
   // ---- motor: PP-OCR (detección + lectura) con onnxruntime, en este dispositivo ----
-  const HF = 'https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/', ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+  const HF = new URL('lector/', document.currentScript.src).href, ORT = HF;
   let DET, REC, DIC;
   async function trae(u, prog) {
-    let c = null; try { c = await caches.open('dni-modelos-2'); const r = await c.match(u); if (r) { const x = await r.arrayBuffer(); prog(x.byteLength); return x; } } catch (e) { }
+    let c = null; try { c = await caches.open('dni-modelos-3'); const r = await c.match(u); if (r) { const x = await r.arrayBuffer(); prog(x.byteLength); return x; } } catch (e) { }
     const n = await fetch(u); if (!n.ok) throw Error('descarga ' + n.status); let x;
     if (n.body && n.body.getReader) { const rd = n.body.getReader(), ps = []; let t = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; ps.push(value); t += value.length; prog(value.length); } const j = new Uint8Array(t); let q = 0; ps.forEach(p => { j.set(p, q); q += p.length; }); x = j.buffer; } else { x = await n.arrayBuffer(); prog(x.byteLength); }
     try { await c.put(u, new Response(x.slice(0))); } catch (e) { } return x;
   }
+  try { caches.delete('dni-modelos-2'); } catch (e) { }
   g.Lector.preparar = async function (av) {
     if (!g.ort) throw Error('no se pudo descargar el programa; revisa la conexión');
     const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), seguro = apple || g.sessionStorage.getItem('seguro');
     ort.env.wasm.wasmPaths = ORT; ort.env.wasm.proxy = true; ort.env.wasm.numThreads = self.crossOriginIsolated && !seguro ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
-    let t = 0; const pr = n => { t += n; av('Cargando ' + Math.min(99, Math.round(t / 10292700 * 100)) + ' %'); };
-    const [a, b, d] = await Promise.all([trae(HF + 'detection/v3/det.onnx', pr), trae(HF + 'languages/latin/rec.onnx', pr), trae(HF + 'languages/latin/dict.txt', pr).then(x => new TextDecoder().decode(x))]);
+    let t = 0; const pr = n => { t += n; av('Cargando ' + Math.min(99, Math.round(t / 21540371 * 100)) + ' %'); };
+    const [a, b, w1, w2, d] = await Promise.all([trae(HF + 'det.onnx', pr), trae(HF + 'rec.onnx', pr), trae(HF + 'motor1.wasm', pr), trae(HF + 'motor2.wasm', pr), trae(HF + 'dict.txt', pr).then(x => new TextDecoder().decode(x))]);
+    const wb = new Uint8Array(w1.byteLength + w2.byteLength); wb.set(new Uint8Array(w1)); wb.set(new Uint8Array(w2), w1.byteLength); ort.env.wasm.wasmBinary = wb.buffer;
     av('Arrancando el lector…'); const op = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
     const vigila = ort.env.wasm.numThreads > 1 && setTimeout(() => { g.sessionStorage.setItem('seguro', 1); location.reload(); }, 25000);
     DET = await ort.InferenceSession.create(a, op); REC = await ort.InferenceSession.create(b, op); clearTimeout(vigila);
