@@ -1,0 +1,26 @@
+{
+ "name": "Gestión Electricidad",
+ "short_name": "Electricidad",
+ "display": "standalone",
+ "background_color": "#1e293b",
+ "theme_color": "#1e293b",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "electricidad-app-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "electricidad-app-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "electricidad-app-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
