@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reservas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reservas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  html, body { margin: 0; height: 100%; background: #1f6f5c; overflow: hidden; }
+  iframe { position: fixed; top: env(safe-area-inset-top); left: env(safe-area-inset-left); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom);
+           width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+           height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border: 0; background: #f3f4f6; }
+</style>
+</head>
+<body>
+<iframe src="https://script.google.com/macros/s/AKfycbwOYPiVA2z3FsbuctqeX-y7AWuOV2TcSbezxGw06uIo15LpdHauRGqNoh3VyjRn7p1U/exec" title="Reservas" allow="clipboard-write"></iframe>
+<script>
+  // La app (dentro del iframe) avisa del color elegido en Ajustes y aquí se pintan los marcos
+  (function () {
+    var clave = 'colorMarco';
+    function poner(c) {
+      if (!/^#[0-9a-fA-F]{6}$/.test(c || '')) return;
+      document.documentElement.style.background = c;
+      document.body.style.background = c;
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', c);
+    }
+    try { poner(localStorage.getItem(clave)); } catch (e) {}
+    window.addEventListener('message', function (e) {
+      if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
+      if (!e.data || e.data.tipo !== 'colorApp') return;
+      poner(e.data.color);
+      try { localStorage.setItem(clave, e.data.color); } catch (err) {}
+    });
+  })();
+</script>
+</body>
+</html>
